@@ -1,0 +1,146 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2685.1">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!doctype html&gt;</p>
+<p class="p1">&lt;html lang="ru"&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;meta charset="utf-8" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;meta name="viewport" content="width=device-width,initial-scale=1" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;title&gt;Каталог авто — Rasskatauto&lt;/title&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"&gt;&lt;/script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"&gt;&lt;/script&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;style&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>:root { --primary:#1976D2; --accent:#0D47A1; --muted:#f5f7fb; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>body { font-family: Inter, Roboto, Arial, sans-serif; margin:0; background:var(--muted); color:#111; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.app { max-width:980px; margin:18px auto; padding:16px; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>header { display:flex; align-items:center; gap:12px; margin-bottom:12px; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.logo { width:56px; height:56px; border-radius:10px; background:linear-gradient(135deg,var(--primary),var(--accent)); display:flex; align-items:center; justify-content:center; color:white; font-weight:700; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>h1 { margin:0; font-size:20px; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>nav { display:flex; gap:8px; margin:12px 0; flex-wrap:wrap; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>button.tab { padding:8px 12px; border-radius:8px; border:1px solid #dfe7f5; background:white; cursor:pointer; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.active { background:var(--primary); color:white; border-color:var(--primary); }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:12px; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.card { background:white; padding:12px; border-radius:10px; box-shadow:0 6px 18px rgba(11,22,40,0.06); }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.car-img { width:100%; height:160px; object-fit:cover; border-radius:8px; background:#eee; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.muted { color:#556; font-size:13px; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.cta { display:inline-block; margin-top:8px; padding:10px 12px; border-radius:8px; background:var(--accent); color:white; text-decoration:none; cursor:pointer; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.form-row { display:flex; gap:8px; margin-top:8px; flex-wrap:wrap; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>input, select { padding:10px; border-radius:8px; border:1px solid #dde7fb; width:100%; box-sizing:border-box; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>footer { margin-top:18px; color:#445; font-size:13px; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.calc-box { display:flex; flex-direction:column; gap:8px; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.result { background:#eaf2ff; padding:8px; border-radius:8px; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>a.link { color:var(--accent); text-decoration:none; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/style&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p1">&lt;body&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div id="root"&gt;&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;script type="text/javascript"&gt;</p>
+<p class="p1">const adminUsername = "Rasskatauto";</p>
+<p class="p2"><br></p>
+<p class="p1">const SAMPLE_CARS = [</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{id:1, title:"Chery Tiggo 7 Pro Max — Prestige", year:2024, color:"Белый", mileage:"12 000 км", down:80000, payment:3570, term:"3 года", img:"https://i.imgur.com/9Qz8Y6K.jpg"},</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{id:2, title:"Kia K5 — Luxe", year:2023, color:"Чёрный", mileage:"25 000 км", down:100000, payment:3500, term:"3 года", img:"https://i.imgur.com/0YpGJ2G.jpg"},</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{id:3, title:"Hyundai Sonata — Classic", year:2023, color:"Серебристый", mileage:"20 000 км", down:80000, payment:3500, term:"3 года", img:"https://i.imgur.com/3QfB3mH.jpg"}</p>
+<p class="p1">];</p>
+<p class="p2"><br></p>
+<p class="p1">const e = React.createElement;</p>
+<p class="p2"><br></p>
+<p class="p1">function App(){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const [tab, setTab] = React.useState("catalog");</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const [selected, setSelected] = React.useState(null);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const [calc, setCalc] = React.useState({priceDown:80000, termMonths:36});</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const [form, setForm] = React.useState({name:"",phone:"",car:""});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>React.useEffect(()=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if(selected) setForm(f=&gt;({...f, car:selected.title}));</p>
+<p class="p1"><span class="Apple-converted-space">  </span>},[selected]);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>function openTelegram(msg){</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const url = `https://t.me/${adminUsername}?text=${encodeURIComponent(msg)}`;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>window.open(url, "_blank");</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>function handleSendForm(e){</p>
+<p class="p1"><span class="Apple-converted-space">    </span>e.preventDefault();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if(!form.name || !form.phone) return alert("Укажите имя и телефон");</p>
+<p class="p1"><span class="Apple-converted-space">    </span>openTelegram(`Заявка от ${form.name}, тел: ${form.phone}, авто: ${form.car}`);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>function calcPayment(){</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const monthly = Math.round((calc.priceDown/36)+(calc.priceDown*0.01));</p>
+<p class="p1"><span class="Apple-converted-space">    </span>return monthly.toLocaleString('ru-RU');</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>return e('div',{className:'app'},[</p>
+<p class="p1"><span class="Apple-converted-space">    </span>e('header',{},[</p>
+<p class="p1"><span class="Apple-converted-space">      </span>e('div',{className:'logo'},"RA"),</p>
+<p class="p1"><span class="Apple-converted-space">      </span>e('h1',{},"Rasskatauto — авто в лизинг")</p>
+<p class="p1"><span class="Apple-converted-space">    </span>]),</p>
+<p class="p1"><span class="Apple-converted-space">    </span>e('nav',{},[</p>
+<p class="p1"><span class="Apple-converted-space">      </span>e('button',{className:`tab ${tab==='catalog'?'active':''}`,onClick:()=&gt;setTab('catalog')},"🚗 Каталог"),</p>
+<p class="p1"><span class="Apple-converted-space">      </span>e('button',{className:`tab ${tab==='conditions'?'active':''}`,onClick:()=&gt;setTab('conditions')},"📄 Условия"),</p>
+<p class="p1"><span class="Apple-converted-space">      </span>e('button',{className:`tab ${tab==='calc'?'active':''}`,onClick:()=&gt;setTab('calc')},"💰 Расчёт"),</p>
+<p class="p1"><span class="Apple-converted-space">      </span>e('button',{className:`tab ${tab==='form'?'active':''}`,onClick:()=&gt;setTab('form')},"📝 Заявка"),</p>
+<p class="p1"><span class="Apple-converted-space">      </span>e('button',{className:`tab ${tab==='contacts'?'active':''}`,onClick:()=&gt;setTab('contacts')},"📞 Контакты")</p>
+<p class="p1"><span class="Apple-converted-space">    </span>]),</p>
+<p class="p1"><span class="Apple-converted-space">    </span>tab==='catalog' &amp;&amp; e('div',{className:'grid'},SAMPLE_CARS.map(c=&gt;e('div',{key:c.id,className:'card'},[</p>
+<p class="p1"><span class="Apple-converted-space">      </span>e('img',{className:'car-img',src:c.img}),</p>
+<p class="p1"><span class="Apple-converted-space">      </span>e('h3',{},c.title),</p>
+<p class="p1"><span class="Apple-converted-space">      </span>e('div',{className:'muted'},`${c.year} • ${c.color} • ${c.mileage}`),</p>
+<p class="p1"><span class="Apple-converted-space">      </span>e('p',{},`Взнос: ${c.down.toLocaleString()} ₽ • Платёж: ${c.payment.toLocaleString()} ₽/сутки • ${c.term}`),</p>
+<p class="p1"><span class="Apple-converted-space">      </span>e('a',{href:'#',className:'cta',onClick:(ev)=&gt;{ev.preventDefault();setSelected(c);setTab('form');}},"📲 Хочу авто")</p>
+<p class="p1"><span class="Apple-converted-space">    </span>]))),</p>
+<p class="p1"><span class="Apple-converted-space">    </span>tab==='conditions' &amp;&amp; e('div',{className:'card'},[</p>
+<p class="p1"><span class="Apple-converted-space">      </span>e('h2',{},"Условия"),</p>
+<p class="p1"><span class="Apple-converted-space">      </span>e('p',{},"• Без банков и поручителей"),</p>
+<p class="p1"><span class="Apple-converted-space">      </span>e('p',{},"• Взнос от 80 000 ₽, платёж от 3 000 ₽/сутки"),</p>
+<p class="p1"><span class="Apple-converted-space">      </span>e('p',{},"• Срок до 3 лет, после чего авто — ваше")</p>
+<p class="p1"><span class="Apple-converted-space">    </span>]),</p>
+<p class="p1"><span class="Apple-converted-space">    </span>tab==='calc' &amp;&amp; e('div',{className:'card'},[</p>
+<p class="p1"><span class="Apple-converted-space">      </span>e('h2',{},"Расчёт платежа"),</p>
+<p class="p1"><span class="Apple-converted-space">      </span>e('label',{},"Взнос (₽)"),</p>
+<p class="p1"><span class="Apple-converted-space">      </span>e('input',{type:'number',value:calc.priceDown,onChange:(ev)=&gt;setCalc({...calc,priceDown:+ev.target.value})}),</p>
+<p class="p1"><span class="Apple-converted-space">      </span>e('label',{},"Срок (мес.)"),</p>
+<p class="p1"><span class="Apple-converted-space">      </span>e('select',{value:calc.termMonths,onChange:(ev)=&gt;setCalc({...calc,termMonths:+ev.target.value})},</p>
+<p class="p1"><span class="Apple-converted-space">        </span>[12,24,36,48].map(n=&gt;e('option',{key:n,value:n},n))</p>
+<p class="p1"><span class="Apple-converted-space">      </span>),</p>
+<p class="p1"><span class="Apple-converted-space">      </span>e('div',{className:'result'},`Примерный платёж: ${calcPayment()} ₽/мес`),</p>
+<p class="p1"><span class="Apple-converted-space">      </span>e('a',{href:'#',className:'cta',onClick:(ev)=&gt;{ev.preventDefault();openTelegram(`Прошу рассчитать платёж: ${calc.priceDown}₽, срок ${calc.termMonths} мес`);}},"✉️ Отправить")</p>
+<p class="p1"><span class="Apple-converted-space">    </span>]),</p>
+<p class="p1"><span class="Apple-converted-space">    </span>tab==='form' &amp;&amp; e('div',{className:'card'},[</p>
+<p class="p1"><span class="Apple-converted-space">      </span>e('h2',{},"Оставить заявку"),</p>
+<p class="p1"><span class="Apple-converted-space">      </span>e('form',{onSubmit:handleSendForm},[</p>
+<p class="p1"><span class="Apple-converted-space">        </span>e('input',{placeholder:'Имя',value:form.name,onChange:(e)=&gt;setForm({...form,name:e.target.value})}),</p>
+<p class="p1"><span class="Apple-converted-space">        </span>e('input',{placeholder:'Телефон',value:form.phone,onChange:(e)=&gt;setForm({...form,phone:e.target.value})}),</p>
+<p class="p1"><span class="Apple-converted-space">        </span>e('input',{placeholder:'Модель авто',value:form.car,onChange:(e)=&gt;setForm({...form,car:e.target.value})}),</p>
+<p class="p1"><span class="Apple-converted-space">        </span>e('button',{className:'cta',type:'submit'},"📩 Отправить")</p>
+<p class="p1"><span class="Apple-converted-space">      </span>])</p>
+<p class="p1"><span class="Apple-converted-space">    </span>]),</p>
+<p class="p1"><span class="Apple-converted-space">    </span>tab==='contacts' &amp;&amp; e('div',{className:'card'},[</p>
+<p class="p1"><span class="Apple-converted-space">      </span>e('h2',{},"Контакты"),</p>
+<p class="p1"><span class="Apple-converted-space">      </span>e('p',{},"📞 +7 991 019-54-76"),</p>
+<p class="p1"><span class="Apple-converted-space">      </span>e('p',{},e('a',{className:'link',href:`https://t.me/${adminUsername}`,target:'_blank'},`✉️ Telegram: @${adminUsername}`))</p>
+<p class="p1"><span class="Apple-converted-space">    </span>]),</p>
+<p class="p1"><span class="Apple-converted-space">    </span>e('footer',{},"© 2025 Rasskatauto")</p>
+<p class="p1"><span class="Apple-converted-space">  </span>])</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">ReactDOM.createRoot(document.getElementById('root')).render(React.createElement(App));</p>
+<p class="p1">&lt;/script&gt;</p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>
